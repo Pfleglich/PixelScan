@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <title>PixelScan</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <form id="panel" autocomplete="off">
+    <main>
+      <header class="masthead">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h1>PixelScan</h1>
+      </header>
+
+      <div class="cards">
+        <section class="card" aria-labelledby="motion">
+          <h2 id="motion">Motion</h2>
+          <fieldset class="segmented">
+            <legend>Mode</legend>
+            <label><input type="radio" name="mode" value="0" checked><span>Reveal</span></label>
+            <label><input type="radio" name="mode" value="1"><span>Hide</span></label>
+            <label><input type="radio" name="mode" value="2"><span>Transition</span></label>
+          </fieldset>
+          <label class="field" for="direction">Direction</label>
+          <select id="direction"></select>
+          <div class="field-grid">
+            <div>
+              <label class="field" for="duration">Duration</label>
+              <input id="duration" type="number" step="any" min="0" value="1" required>
+            </div>
+            <div>
+              <label class="field" for="durationUnit">Unit</label>
+              <select id="durationUnit"><option>Seconds</option><option>Frames</option></select>
+            </div>
+          </div>
+          <div id="hold-field" hidden>
+            <label class="field" for="hold">Hold (seconds)</label>
+            <input id="hold" type="number" step="any" min="0" value="1" required disabled>
+          </div>
+          <label class="switch-row"><input id="ease" type="checkbox" class="switch">Ease in / out</label>
+        </section>
+
+        <section class="card" aria-labelledby="appearance">
+          <h2 id="appearance">Appearance</h2>
+          <div class="field-grid color-field">
+            <div>
+              <label class="field" for="colorPreset">Color</label>
+              <select id="colorPreset"></select>
+            </div>
+            <div>
+              <label class="field" for="customColor">Pick</label>
+              <input id="customColor" type="color" value="#00ffd9" aria-label="Pick a custom color">
+            </div>
+          </div>
+          <div class="slider-field">
+            <label class="field" for="blockSizeRange">Block size (px)</label>
+            <input id="blockSizeRange" type="range" min="4" max="200" value="40">
+            <input id="blockSize" type="number" min="4" max="200" value="40" aria-label="Block size in pixels" required>
+          </div>
+          <div class="slider-field">
+            <label class="field" for="edgeRadiusRange">Edge strip</label>
+            <input id="edgeRadiusRange" type="range" min="0" max="60" value="5">
+            <input id="edgeRadius" type="number" min="0" max="60" value="5" aria-label="Edge strip" required>
+          </div>
+          <div class="slider-field">
+            <label class="field" for="glowIntensityRange">Glow intensity</label>
+            <input id="glowIntensityRange" type="range" min="0" max="5" step="0.01" value="1">
+            <input id="glowIntensity" type="number" min="0" max="5" step="0.01" value="1" aria-label="Glow intensity" required>
+          </div>
+          <label class="switch-row"><input id="scaleToComp" type="checkbox" class="switch" checked>Scale to comp size</label>
+        </section>
+      </div>
+
+      <section id="report" class="card report" hidden aria-labelledby="report-title">
+        <div class="report-header">
+          <h2 id="report-title">Diagnostics</h2>
+          <button type="button" class="quiet" id="close-report">Close</button>
+        </div>
+        <textarea id="report-text" readonly aria-labelledby="report-title"></textarea>
+      </section>
+    </main>
+    <footer>
+      <div id="status" role="status" aria-live="polite"></div>
+      <button id="apply" type="submit" class="primary" disabled>Apply Pixel Scan</button>
+      <div class="tools">
+        <button id="diagnose" type="button" class="quiet" disabled>Diagnose</button>
+        <button id="reset" type="button" class="quiet" disabled>Reset</button>
+      </div>
+    </footer>
+  </form>
+</body>
+</html>
